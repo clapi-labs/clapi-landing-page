@@ -9,6 +9,12 @@ const TESTIMONIALS = [
     quote:
       'Antes tenía que hacerlo todo a mano y se me iban horas en cada tarea. Ahora simplemente le digo a mi asistente lo que necesito y él se encarga del resto, a la perfección.',
   },
+  {
+    name: 'Daniel Moncada',
+    company: 'Cetronik',
+    quote:
+      'Anteriormente, en Cetronik, en la manera de recepcionar y realizar las actividades de reparación teníamos problemas en el cumplimiento por desorden u olvido en el proceso. Pero con la plataforma notamos el cambio inmediato: hay un control en tiempo real y un proceso más fluido de recepción y entrega.',
+  },
 ];
 
 function initials(name) {
@@ -52,6 +58,37 @@ export default function Testimonials() {
               <TestimonialAuthor t={t} />
             </article>
           </SectionReveal>
+        </Container>
+      </section>
+    );
+  }
+
+  // Con dos caben lado a lado: el carrusel dejaría un hueco y flechas sin destino.
+  if (TESTIMONIALS.length === 2) {
+    return (
+      <section id="casos" className="py-20 md:py-32">
+        <Container>
+          <SectionReveal className="text-center">
+            <h2 className="text-4xl font-semibold leading-tight text-ink sm:text-[44px]">
+              Lo que dicen quienes ya trabajan con nosotros
+            </h2>
+          </SectionReveal>
+
+          <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8">
+            {TESTIMONIALS.map((t, i) => (
+              <SectionReveal key={t.name} delay={0.1 + i * 0.08} className="h-full">
+                <article className="flex h-full flex-col rounded-card bg-white p-8 shadow-card md:p-10">
+                  <span aria-hidden="true" className="font-serif text-6xl leading-none text-brand/20">
+                    &ldquo;
+                  </span>
+                  <p className="-mt-3 text-lg leading-relaxed text-ink/80">{t.quote}</p>
+                  <div className="mt-auto pt-8">
+                    <TestimonialAuthor t={t} />
+                  </div>
+                </article>
+              </SectionReveal>
+            ))}
+          </div>
         </Container>
       </section>
     );
